@@ -1,0 +1,3 @@
+- insert:
+    - id: related-sessions
+      name: 'dsh-related-sessions'

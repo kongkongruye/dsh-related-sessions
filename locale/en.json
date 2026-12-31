@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Related conversations",
+    "description": "Recommends related old conversations automatically after each completed turn. The current default model extracts search terms, and only local conversation titles, your prompts, and assistant replies are searched. Matches appear below the reply and are never injected; you open one only when you choose. Only session id, title, short snippet, match details, and working directory are stored — not search terms or full conversations. Secrets and email addresses are redacted from snippets, and conversations whose titles contain [私密], [private], [no-recall], or [不参与回忆] are excluded. The panel lets you switch between all local conversations and the current workspace, search manually, hide irrelevant conversations, and clear recommendation records. This adds one model call per turn using the current default model; cost and whether data leaves this machine depend on your model provider. DSH local session search must be enabled. Turning auto-recommendations off stops model calls and searches; existing records are kept."
+  }
+}
