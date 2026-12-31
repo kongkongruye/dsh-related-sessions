@@ -96,6 +96,17 @@ dsh plugin --profile web add github:kongkongruye/dsh-related-sessions#v0.2.0
 - 手动搜索固定为全部本地会话范围，不随自动推荐范围切换；这是为了让用户在自动推荐关闭或范围较窄时仍能找回旧会话。隐藏的会话仍会出现在手动搜索中，已归档会话不显示。
 - 目前不提供向量/语义检索或跨设备同步；检索质量取决于 DSH 本地会话索引。
 
+## 反馈与试用
+
+试用后发现问题或有建议，欢迎在 [GitHub Issues](https://github.com/kongkongruye/dsh-related-sessions/issues/new/choose) 反馈。请尽量附上：
+
+- DSH 版本、操作系统和安装方式（GitHub 标签 / 本地目录）；
+- 是漏推荐、推荐不相关、面板报错，还是耗时/成本异常；
+- 你期望的结果和实际看到的结果；
+- 一个可复现的最小例子。
+
+请不要在 Issue 里粘贴真实敏感对话、密钥、个人信息或完整本地路径；用虚构或脱敏的例子即可。
+
 ## 开发与测试
 
 ```sh

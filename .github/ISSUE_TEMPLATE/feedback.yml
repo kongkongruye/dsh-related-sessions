@@ -1,0 +1,57 @@
+name: 使用反馈 / Feedback
+description: 报告漏推荐、推荐不相关、面板报错，或提出体验建议
+title: "[反馈] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢试用「相关会话」。请尽量提供可复现的信息。
+        **不要粘贴真实敏感对话、密钥、个人信息或完整本地路径**；用虚构或脱敏的例子即可。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 反馈类型
+      options:
+        - 漏推荐了相关会话
+        - 推荐不相关
+        - 面板、设置或开关有问题
+        - 手动搜索有问题
+        - 安装、升级或兼容性问题
+        - 性能、模型调用或成本问题
+        - 其他建议
+    validations:
+      required: true
+  - type: input
+    id: dsh
+    attributes:
+      label: DSH 版本
+      placeholder: "例如 0.4.0-rc.1"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 系统和安装方式
+      placeholder: "例如 Windows 11，GitHub 标签 v0.2.0 / 本地目录"
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: 发生了什么
+      description: 你做了什么？期望是什么？实际看到了什么？
+      placeholder: "用虚构主题描述即可，不要贴真实会话标题或内容。"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 最小复现（可选）
+      description: 如果方便，请给出可重复的步骤或虚构示例。
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我没有在本 Issue 中包含真实敏感对话、密钥、个人信息或完整本地路径。
+          required: true

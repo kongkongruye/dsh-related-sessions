@@ -96,6 +96,17 @@ Below a reply:
 - Manual search is always global, independent of the automatic scope setting, so it remains useful when automatic recommendations are off or narrow. Hidden conversations still appear in manual search; archived conversations are not shown.
 - No vector/semantic retrieval or cross-device sync; result quality follows DSH's local session index.
 
+## Feedback
+
+If you try the plugin and find a problem or have a suggestion, please open a [GitHub issue](https://github.com/kongkongruye/dsh-related-sessions/issues/new/choose). Please include:
+
+- DSH version, operating system, and how you installed it (GitHub tag or local directory);
+- whether something was missed, irrelevant, broken, or unexpectedly slow/costly;
+- what you expected and what you saw;
+- a minimal reproduction.
+
+Please do not paste real sensitive conversations, credentials, personal information, or full local paths into an issue; use a synthetic or redacted example instead.
+
 ## Development and tests
 
 ```sh
