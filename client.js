@@ -16,12 +16,12 @@ window.__ModuleLoader__.load({
       navTitle: ['相关会话', 'Related conversations'],
       title: ['相关会话', 'Related conversations'],
       kicker: ['把本地聊过的相关内容找回来', 'Bring related local conversations back into view'],
-      subtitle: ['每轮对话结束后自动推荐相关旧会话；只推荐、不注入，点开才看。', 'After each turn, related old conversations are recommended automatically — never injected, opened only when you choose.'],
+      subtitle: ['每轮对话结束后自动推荐相关旧会话；默认只推荐、不注入，点开才看；也可以把旧会话合并到当前对话。', 'After each turn, related old conversations are recommended automatically — never injected and opened only when you choose. You can also merge one into this chat.'],
       enableLabel: ['自动推荐相关的本地会话', 'Recommend related local conversations'],
       settingsTitle: ['推荐设置', 'Recommendation settings'],
       enableHint: ['每轮结束后，后台用当前默认模型提取检索词，在本地会话的标题、你的提问和助手回答里寻找相关内容；有结果就显示在回复下方。关闭后不再生成新的推荐。', 'After each turn, the current default model extracts search terms. Related material is looked up in local conversation titles, your prompts, and assistant replies, then shown below the reply. Turning this off stops new recommendations.'],
       callNote: ['每轮会多一次模型调用，使用当前默认模型；费用与数据是否离开本机取决于你配置的模型提供方。需要 DSH 本地会话检索服务。', 'Each turn adds one model call using the current default model; cost and whether data leaves this machine depend on your model provider. DSH local session search must be enabled.'],
-      localNote: ['只读本地会话，不修改原对话；每轮会把该轮最多约 5000 字用户文字和 6000 字助手正文发给当前默认模型。新推荐记录只保存会话 id、标题、短片段、命中字段、命中时间、工作目录，不保存检索词或完整对话。短片段和标题中的密钥、邮箱等会先脱敏；标题含 [私密]、[private]、[no-recall] 或 [不参与回忆] 的会话不进入推荐（保存后改名不追溯已有记录，可清空记录）。', 'Local conversations are only read, never modified. Each turn sends up to about 5,000 user characters and 6,000 assistant characters to the current default model. New records store only session id, title, short snippet, matched field, match time, and working directory — not search terms or full conversations. Secrets and emails in titles/snippets are redacted; conversations whose titles contain [私密], [private], [no-recall], or [不参与回忆] are excluded (renaming after capture does not rewrite old records; clear records if needed).'],
+      localNote: ['只读本地会话，不修改原对话；每轮会把该轮最多约 5000 字用户文字和 6000 字助手正文发给当前默认模型。新推荐记录只保存会话 id、标题、短片段、命中字段、命中时间、工作目录，不保存检索词或完整对话。短片段和标题中的密钥、邮箱等会先脱敏；标题含 [私密]、[private]、[no-recall] 或 [不参与回忆] 的会话不进入推荐（保存后改名不追溯已有记录，可清空记录）。点击「合并到当前对话」只会把官方会话引用加入输入框，你发送后由 DSH 生成该会话的只读文本快照并写入当前会话（受长度上限限制，省略工具输出与推理），原会话不修改；不发送就不会带入。', 'Local conversations are only read, never modified. Each turn sends up to about 5,000 user characters and 6,000 assistant characters to the current default model. New records store only session id, title, short snippet, matched field, match time, and working directory — not search terms or full conversations. Secrets and emails in titles/snippets are redacted; conversations whose titles contain [私密], [private], [no-recall], or [不参与回忆] are excluded (renaming after capture does not rewrite old records; clear records if needed). Clicking “Merge into this chat” only adds an official session reference to your draft. After you send it, DSH captures a read-only text snapshot of that conversation into this chat (bounded in size; tool output and reasoning are omitted). The original is unchanged, and nothing is brought in until you send.'],
       scopeTitle: ['自动推荐范围', 'Recommendation scope'],
       scopeGlobal: ['本机全部会话（含其他工作区）', 'All local conversations (including other workspaces)'],
       scopeWorkspace: ['仅当前工作区', 'Only the current workspace'],
@@ -57,8 +57,14 @@ window.__ModuleLoader__.load({
       recentEmpty: ['还没有推荐。完成一轮对话后，有相关历史会话时会显示在这里。', 'Nothing yet. After a completed turn, related conversations will appear here.'],
       recentOff: ['自动推荐已关闭；重新开启后会显示已有和新的相关会话。', 'Auto-recommendations are off. Existing and new related conversations will appear when turned back on.'],
       relatedTitle: ['本地相关会话（{n}）', 'Related local conversations ({n})'],
-      relatedHint: ['从本地历史里找到的相关内容，点击打开。', 'Found in local history — open to revisit.'],
+      relatedHint: ['从本地历史里找到的相关内容，点击打开；或合并到当前对话。', 'Found in local history — open to revisit, or merge into this chat.'],
       open: ['打开', 'Open'],
+      merge: ['合并到当前对话', 'Merge into this chat'],
+      merged: ['已加入输入框', 'Added to draft'],
+      mergeHint: ['把该会话的引用加入输入框；发送后 DSH 会把它的只读文本快照带入当前对话。不会修改原会话。', 'Adds a reference to this conversation to your draft; after you send, DSH brings its read-only text snapshot into this chat. The original is unchanged.'],
+      mergeBlocked: ['当前输入框不可用（可能正在发送或已禁用），这次没有合并，请稍后再试。', 'The composer cannot take a reference right now (it may be busy or disabled). Nothing was merged; please try again.'],
+      mergeUnavailable: ['当前 DSH 版本没有提供会话引用或输入框接口，暂时无法合并到当前对话。', 'This DSH version does not expose the session-reference or composer API, so merging is unavailable.'],
+      mergedNotice: ['已把相关会话的引用加入输入框；发送后会以只读快照并入当前对话。', 'The related conversation reference is in the draft; send it to merge a read-only snapshot into this chat.'],
       fieldTitle: ['会话标题', 'Conversation title'],
       fieldPrompt: ['你当时的提问', 'Your earlier prompt'],
       fieldResponse: ['助手当时的回答', 'Earlier assistant reply'],
@@ -89,6 +95,19 @@ window.__ModuleLoader__.load({
       return template.replace(/\{(\w+)\}/g, function replace(match, name) {
         return Object.prototype.hasOwnProperty.call(params, name) ? String(params[name]) : match
       })
+    }
+
+    function encodeSessionReferenceUri(sessionId) {
+      const bytes = new TextEncoder().encode(JSON.stringify(sessionId))
+      let binary = ''
+      for (let index = 0; index < bytes.length; index += 1) binary += String.fromCharCode(bytes[index])
+      return 'dsh-session:' + btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '')
+    }
+
+    function formatSessionReferenceMention(sessionId, label) {
+      const text = String(label === undefined || label === null || label === '' ? sessionId : label)
+        .replace(/[\\\]]/g, function escape(match) { return '\\' + match })
+      return '@[' + text + '](' + encodeSessionReferenceUri(sessionId) + ')'
     }
 
     let cache = { state: null, error: null, loading: true }
@@ -278,8 +297,8 @@ window.__ModuleLoader__.load({
       .sr-turn-title:hover { text-decoration: underline; }
       .sr-turn-title:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; border-radius: 3px; }
       .sr-turn-quote { margin-top: 3px; color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
-      .sr-turn-actions { display: flex; gap: 4px; flex: none; }
-      @media (max-width: 720px) { .sr-canvas { padding: 28px 16px 55px; } .sr-hero-mark { width: 44px; height: 44px; border-radius: 14px; } .sr-title { font-size: 26px; } .sr-item { flex-wrap: wrap; } }
+      .sr-turn-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; flex: 0 1 auto; max-width: 58%; }
+      @media (max-width: 720px) { .sr-canvas { padding: 28px 16px 55px; } .sr-hero-mark { width: 44px; height: 44px; border-radius: 14px; } .sr-title { font-size: 26px; } .sr-item { flex-wrap: wrap; } .sr-turn-item { flex-wrap: wrap; } .sr-turn-actions { max-width: 100%; justify-content: flex-start; } }
     `
 
     function RecallNavIcon(props) {
@@ -572,6 +591,7 @@ window.__ModuleLoader__.load({
       const snapshot = useCache()
       const [busyId, setBusyId] = useState('')
       const [failure, setFailure] = useState('')
+      const [mergedIds, setMergedIds] = useState(function initMerged() { return {} })
       const state = snapshot.state
       const sessionId = props.sessionId
       const turn = props.turn && typeof props.turn === 'object' ? props.turn.turn : undefined
@@ -609,6 +629,26 @@ window.__ModuleLoader__.load({
         }
       }
 
+      function mergeSession(session) {
+        if (busyId || mergedIds[session.sessionId]) return
+        setFailure('')
+        let result
+        try {
+          result = props.mergeSession(sessionId, session)
+        } catch (error) {
+          result = { ok: false, reason: 'error' }
+        }
+        if (result && result.ok) {
+          setMergedIds(function markInserted(previous) {
+            const next = Object.assign({}, previous)
+            next[session.sessionId] = true
+            return next
+          })
+        } else {
+          setFailure(t(result && result.reason === 'blocked' ? 'mergeBlocked' : 'mergeUnavailable'))
+        }
+      }
+
       return h('div', { className: 'sr-turn', role: 'group', 'aria-label': t('relatedTitle', { n: sessions.length }) },
         h('style', null, CSS),
         h('div', { className: 'sr-turn-head' },
@@ -636,6 +676,13 @@ window.__ModuleLoader__.load({
                 'aria-label': t('open') + ': ' + session.title,
                 onClick: function open() { openSession(session.sessionId) },
               }, t('open')),
+              h('button', {
+                type: 'button', className: 'sr-btn',
+                disabled: busyId === session.sessionId || Boolean(mergedIds[session.sessionId]),
+                title: t('mergeHint'),
+                'aria-label': (mergedIds[session.sessionId] ? t('merged') : t('merge')) + ': ' + session.title,
+                onClick: function merge() { mergeSession(session) },
+              }, mergedIds[session.sessionId] ? t('merged') : t('merge')),
               h('button', {
                 type: 'button', className: 'sr-btn sr-btn-small',
                 disabled: busyId === session.sessionId,
@@ -671,12 +718,45 @@ window.__ModuleLoader__.load({
         }
       }
 
+      function mergeSession(currentSessionId, target) {
+        try {
+          const sessions = ctx.get ? ctx.get('sessions') : undefined
+          const conversation = ctx.get ? ctx.get('conversation') : undefined
+          if (!sessions || typeof sessions.binding !== 'function' || !conversation
+            || !conversation.input || typeof conversation.input.for !== 'function') {
+            return { ok: false, reason: 'unavailable' }
+          }
+          const binding = sessions.binding(currentSessionId)
+          if (!binding || !binding.ctx) return { ok: false, reason: 'unavailable' }
+          const input = conversation.input.for(binding.ctx)
+          if (!input || typeof input.addReferences !== 'function'
+            || typeof input.canInsertReferences !== 'function' || !input.canInsertReferences()) {
+            return { ok: false, reason: 'blocked' }
+          }
+          const label = typeof target.title === 'string' && target.title.trim()
+            ? target.title.trim()
+            : target.sessionId
+          const mention = formatSessionReferenceMention(target.sessionId, label)
+          const inserted = input.addReferences([{
+            source: 'reference', ref: mention, label: label,
+            appearance: 'session', clipboardText: mention,
+          }])
+          if (!inserted) return { ok: false, reason: 'blocked' }
+          if (typeof input.focus === 'function') input.focus()
+          if (typeof input.notify === 'function') input.notify('info', translate('mergedNotice'))
+          return { ok: true }
+        } catch (error) {
+          console.error('[related-sessions] could not merge session reference', error)
+          return { ok: false, reason: 'error' }
+        }
+      }
+
       function RecallPanelEntry(props) {
         return h(RecallPanel, { ...props, t: translate, openSession })
       }
 
       function RecallTurnChip(props) {
-        return h(TurnRecallChip, { ...props, t: translate, openSession })
+        return h(TurnRecallChip, { ...props, t: translate, openSession, mergeSession })
       }
 
       ctx.effect(function registerEntry() {

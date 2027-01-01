@@ -1,8 +1,8 @@
 {
   "name": "dsh-related-sessions",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
-  "description": "相关会话：每轮对话结束后自动推荐相关旧会话；只推荐、不注入，点击才打开。",
+  "description": "相关会话：每轮对话结束后自动推荐相关旧会话；默认只推荐、不注入，点击才打开，也可显式合并到当前对话。",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -52,7 +52,9 @@
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-layout",
         "@deepseek-ai/dsh-client-ui-sidebar",
-        "@deepseek-ai/dsh-client-ui-slots"
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-conversation"
       ]
     }
   }
